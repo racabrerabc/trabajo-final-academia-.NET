@@ -87,3 +87,25 @@ Registro de avance por fase (etapas de la skill `batch-dotnet-academia`).
 
 **Commit**
 - `chore: actualiza el proyecto a .NET 10`
+
+## Verificacion final (contra la consigna)
+Prueba desde cero en .NET 10: se borro y recreo `MovimientosDb` con los dos scripts, `dotnet build --no-incremental` (0 errores, 0 advertencias) y `dotnet run`. Resultado: 4 guardadas, 8 rechazadas, exit code 0. Al final se vacio `Movimientos` (0 filas).
+
+| Requisito | Resultado |
+|---|---|
+| Modelo: 3 tablas, PK, FK, unicos en `Dni` y `Codigo`, importe > 0 | OK (9 constraints verificadas en `sys.objects`) |
+| Datos iniciales: 3 clientes y 2 tipos antes de ejecutar; un cliente sin movimientos | OK (`36777888`) |
+| Pista: el contexto consulta Clientes y TiposMovimiento antes de importar | OK ("Base accesible: 3 clientes, 2 tipos") |
+| 1. Verifica que el archivo exista | OK; archivo inexistente -> mensaje claro y exit code 1 |
+| 1. Recorre sin cargar todo y omite la cabecera | OK (`File.ReadLines`; sin `ReadAllLines`/`ReadAllText`; linea 1 omitida) |
+| 2. Valida columnas, DNI, tipo, fecha, importe numerico y > 0 | OK (los 8 casos invalidos se rechazan) |
+| 2. Informa linea y motivo, continua y no guarda | OK (`ERROR linea N: motivo`) |
+| 3. Un `Movimiento` por fila valida con EF Core; muestra guardadas y rechazadas | OK (4 y 8; 4 filas en la tabla) |
+| 4. Nueva consulta con `Include`/`ThenInclude` (c => c.Movimientos).ThenInclude(m => m.TipoMovimiento) | OK (contexto nuevo) |
+| 5. Por cliente: DNI, nombre, cantidad, ingresos, egresos, saldo con `Where` + `Sum` | OK |
+| Cliente sin movimientos no aparece | OK (`36777888` ausente) |
+| Ejemplo `30111222` con base vacia: 1500,50 / 250,00 / 1250,50 | OK |
+| Entregable: script SQL, CSV de ejemplo, README (ejecucion y conexion), sin contrasenas | OK (sin `password`/`User Id`, autenticacion integrada) |
+| Repo Git local con commits chicos en espanol por etapa | OK (10 commits, sin remotos, sin push) |
+
+No se encontraron fallas; no hizo falta corregir nada.
