@@ -1,9 +1,9 @@
 # ImportadorMovimientos
 
-Trabajo final de la Academia de Modernización .NET. Programa batch de consola en .NET 8 que lee `movimientos.csv`, valida cada fila, guarda los movimientos válidos en SQL Server con EF Core y, al terminar, **consulta de nuevo la base** para mostrar un resumen por cliente. Sin API ni web.
+Trabajo final de la Academia de Modernización .NET. Programa batch de consola en .NET 10 que lee `movimientos.csv`, valida cada fila, guarda los movimientos válidos en SQL Server con EF Core y, al terminar, **consulta de nuevo la base** para mostrar un resumen por cliente. Sin API ni web.
 
 ## Requisitos
-- .NET 8 SDK
+- .NET 10 SDK
 - SQL Server Express o LocalDB (se probó con `(localdb)\MSSQLLocalDB`)
 - `sqlcmd` o SSMS / Azure Data Studio para ejecutar los scripts
 
@@ -103,4 +103,4 @@ Para probar también: renombrar el CSV de la carpeta de salida y ejecutar de nue
 ## Notas
 - Cada ejecución agrega los movimientos válidos del archivo; ejecutar dos veces el mismo CSV los duplica y el resumen incluye los previos. Para reiniciar: `DELETE FROM Movimientos;`.
 - Modelo Database First: las tablas se crean con los scripts SQL y las entidades/contexto de `Data/` son equivalentes a las que genera `dotnet ef dbcontext scaffold`.
-- Si solo tenés un SDK/runtime más nuevo que .NET 8, para ejecutar podés usar `set DOTNET_ROLL_FORWARD=Major` (con .NET 8 instalado no hace falta).
+- El proyecto apunta a `net10.0` con paquetes EF Core / Configuration 10.0.x.

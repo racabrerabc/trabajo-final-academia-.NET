@@ -3,7 +3,7 @@
 Registro de avance por fase (etapas de la skill `batch-dotnet-academia`).
 
 ## Entorno de trabajo (comun a todas las fases)
-- SDK instalado: .NET 10 (sin runtime ni plantillas de .NET 8). El proyecto apunta a `net8.0` (consigna) y se compila bien con el SDK 10; para **ejecutarlo** aca se uso `DOTNET_ROLL_FORWARD=Major` (en una PC con .NET 8 no hace falta).
+- SDK instalado: .NET 10 (sin runtime ni plantillas de .NET 8). Las fases 1 a 3 se hicieron apuntando a `net8.0` y ejecutando con `DOTNET_ROLL_FORWARD=Major`; la fase 4 migro el proyecto a `net10.0` y ya no hace falta roll-forward.
 - NuGet por el proxy del banco devolvia 407; se restauro con `HTTP_PROXY/HTTPS_PROXY=http://127.0.0.1:9` y `NO_PROXY=*` (solo en la consola de pruebas, no queda en el repo).
 - SQL Server: LocalDB `(localdb)\MSSQLLocalDB` disponible, scripts ejecutados con `sqlcmd`.
 - Modelo: Database First con entidades y contexto escritos a mano, equivalentes al scaffold (no hay `dotnet-ef` instalado).
@@ -70,4 +70,20 @@ Registro de avance por fase (etapas de la skill `batch-dotnet-academia`).
 
 **Pendiente / notas**
 - Re-ejecutar con el mismo CSV duplica movimientos (documentado en el README; la consigna no pide evitarlo).
-- No se pudo probar con un runtime .NET 8 real (solo hay .NET 10): se ejecuto con roll-forward.
+- No se pudo probar con un runtime .NET 8 real (solo hay .NET 10): se ejecuto con roll-forward. -> Resuelto en la fase 4.
+
+## Fase 4 - Actualizacion a .NET 10
+**Que se hizo**
+- `ImportadorMovimientos.csproj`: `TargetFramework` `net10.0` y paquetes `Microsoft.EntityFrameworkCore.SqlServer`, `Microsoft.Extensions.Configuration.Json` y `.Binder` en `10.0.*`.
+- README y tracklog: se quitaron las referencias a .NET 8 y a roll-forward.
+- Sin cambios de codigo C#.
+
+**Que se probo / resultado real**
+- `dotnet build` (sin roll-forward): 0 errores, 0 advertencias.
+- `dotnet run` con `Movimientos` vacia: 4 guardadas, 8 rechazadas; resumen `30111222` ingresos 1500,50 / egresos 250,00 / saldo 1250,50 y `33444555` ingresos 800,00 / egresos 120,25 / saldo 679,75; exit code 0. Igual que en .NET 8.
+- Al final se vacio `Movimientos` (0 filas).
+
+**Repositorio**: solo commits locales, no hay remotos configurados y no se hizo push.
+
+**Commit**
+- `chore: actualiza el proyecto a .NET 10`
